@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Accordion — UI Playground</title>
+<style>
+  :root{--bg:#0A0C0E;--surface:#13171A;--line:#242A2E;--text:#EDEFF0;--text-dim:#8A9298;--accent:#3DDC97;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;}
+  .back{position:fixed;top:24px;left:24px;color:var(--text-dim);text-decoration:none;font-size:13px;}
+  .back:hover{color:var(--accent);}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:32px;width:100%;max-width:440px;}
+  h1{font-size:18px;margin-bottom:20px;color:var(--text-dim);font-weight:500;}
+  .item{border-bottom:1px solid var(--line);}
+  .item:last-child{border-bottom:none;}
+  .q{
+    width:100%;background:none;border:none;color:var(--text);text-align:left;
+    padding:16px 0;font-size:15px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;
+  }
+  .q .icon{color:var(--accent);transition:transform .25s ease;font-family:monospace;}
+  .item.open .q .icon{transform:rotate(45deg);}
+  .a-wrap{max-height:0;overflow:hidden;transition:max-height .25s ease;}
+  .a{padding-bottom:16px;color:var(--text-dim);font-size:14px;line-height:1.6;}
+</style>
+</head>
+<body>
+  <a class="back" href="../../index.html">← Back</a>
+  <div class="card">
+    <h1>FAQ</h1>
+    <div id="accordion">
+      <div class="item">
+        <button class="q">What is this? <span class="icon">+</span></button>
+        <div class="a-wrap"><div class="a">A small collection of interactive UI features, each built as a standalone demo.</div></div>
+      </div>
+      <div class="item">
+        <button class="q">Any frameworks used? <span class="icon">+</span></button>
+        <div class="a-wrap"><div class="a">No. Vanilla HTML, CSS, and JS, so every demo runs by just opening the file.</div></div>
+      </div>
+      <div class="item">
+        <button class="q">Can I reuse this code? <span class="icon">+</span></button>
+        <div class="a-wrap"><div class="a">Yes, copy whatever's useful.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.querySelectorAll('.item').forEach(item => {
+      const q = item.querySelector('.q');
+      const wrap = item.querySelector('.a-wrap');
+      q.addEventListener('click', () => {
+        const isOpen = item.classList.contains('open');
+        document.querySelectorAll('.item').forEach(i => {
+          i.classList.remove('open');
+          i.querySelector('.a-wrap').style.maxHeight = null;
+        });
+        if (!isOpen) {
+          item.classList.add('open');
+          wrap.style.maxHeight = wrap.scrollHeight + 'px';
+        }
+      });
+    });
+  </script>
+</body>
+</html>

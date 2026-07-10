@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Toggle Switch — UI Playground</title>
+<style>
+  :root{--bg:#0A0C0E;--surface:#13171A;--line:#242A2E;--text:#EDEFF0;--text-dim:#8A9298;--accent:#3DDC97;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;}
+  .back{position:fixed;top:24px;left:24px;color:var(--text-dim);text-decoration:none;font-size:13px;}
+  .back:hover{color:var(--accent);}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:48px;text-align:center;}
+  h1{font-size:18px;margin-bottom:32px;color:var(--text-dim);font-weight:500;}
+
+  .switch{
+    width:64px;height:34px;
+    background:var(--line);
+    border-radius:20px;
+    position:relative;
+    cursor:pointer;
+    border:none;
+    transition:background .25s ease;
+  }
+  .switch::before{
+    content:'';
+    position:absolute;
+    width:26px;height:26px;
+    top:4px;left:4px;
+    background:var(--text);
+    border-radius:50%;
+    transition:transform .25s ease, background .25s ease;
+  }
+  .switch.on{background:var(--accent);}
+  .switch.on::before{transform:translateX(30px);background:var(--bg);}
+
+  .state{margin-top:20px;font-family:monospace;font-size:13px;color:var(--text-dim);}
+</style>
+</head>
+<body>
+  <a class="back" href="../../index.html">← Back</a>
+  <div class="card">
+    <h1>Toggle Switch</h1>
+    <button class="switch" id="sw" role="switch" aria-checked="false" aria-label="Toggle"></button>
+    <div class="state" id="state">OFF</div>
+  </div>
+
+  <script>
+    const sw = document.getElementById('sw');
+    const state = document.getElementById('state');
+    sw.addEventListener('click', () => {
+      const isOn = sw.classList.toggle('on');
+      sw.setAttribute('aria-checked', isOn);
+      state.textContent = isOn ? 'ON' : 'OFF';
+    });
+  </script>
+</body>
+</html>

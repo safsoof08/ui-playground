@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Copy to Clipboard — UI Playground</title>
+<style>
+  :root{--bg:#0A0C0E;--surface:#13171A;--line:#242A2E;--text:#EDEFF0;--text-dim:#8A9298;--accent:#3DDC97;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;}
+  .back{position:fixed;top:24px;left:24px;color:var(--text-dim);text-decoration:none;font-size:13px;}
+  .back:hover{color:var(--accent);}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:32px;width:100%;max-width:420px;}
+  h1{font-size:18px;margin-bottom:20px;color:var(--text-dim);font-weight:500;}
+  .row{display:flex;gap:8px;}
+  input{
+    flex:1;background:var(--bg);border:1px solid var(--line);color:var(--text);
+    padding:12px 14px;border-radius:8px;font-family:monospace;font-size:14px;
+  }
+  button{
+    background:var(--accent);color:var(--bg);border:none;padding:0 20px;border-radius:8px;
+    font-weight:600;font-size:13px;cursor:pointer;transition:opacity .15s ease;white-space:nowrap;
+  }
+  button.copied{background:var(--text-dim);}
+</style>
+</head>
+<body>
+  <a class="back" href="../../index.html">← Back</a>
+  <div class="card">
+    <h1>Copy to clipboard</h1>
+    <div class="row">
+      <input type="text" id="field" value="https://github.com/yourusername" readonly>
+      <button id="copyBtn">Copy</button>
+    </div>
+  </div>
+
+  <script>
+    const field = document.getElementById('field');
+    const btn = document.getElementById('copyBtn');
+
+    btn.addEventListener('click', async () => {
+      await navigator.clipboard.writeText(field.value);
+      btn.textContent = 'Copied!';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = 'Copy';
+        btn.classList.remove('copied');
+      }, 1400);
+    });
+  </script>
+</body>
+</html>

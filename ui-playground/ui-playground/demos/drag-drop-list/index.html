@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Drag & Drop List — UI Playground</title>
+<style>
+  :root{--bg:#0A0C0E;--surface:#13171A;--line:#242A2E;--text:#EDEFF0;--text-dim:#8A9298;--accent:#3DDC97;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;}
+  .back{position:fixed;top:24px;left:24px;color:var(--text-dim);text-decoration:none;font-size:13px;}
+  .back:hover{color:var(--accent);}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:40px;width:100%;max-width:360px;}
+  h1{font-size:18px;margin-bottom:24px;color:var(--text-dim);font-weight:500;}
+  ul{list-style:none;}
+  li{
+    background:var(--bg);
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:14px 16px;
+    margin-bottom:8px;
+    cursor:grab;
+    font-size:14px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    transition:border-color .15s ease, opacity .15s ease;
+  }
+  li:active{cursor:grabbing;}
+  li.dragging{opacity:.4;}
+  li.over{border-color:var(--accent);}
+  li .handle{color:var(--text-dim);font-size:12px;}
+</style>
+</head>
+<body>
+  <a class="back" href="../../index.html">← Back</a>
+  <div class="card">
+    <h1>Drag to reorder</h1>
+    <ul id="list">
+      <li draggable="true"><span class="handle">⠿</span> Design the UI</li>
+      <li draggable="true"><span class="handle">⠿</span> Build the API</li>
+      <li draggable="true"><span class="handle">⠿</span> Wire up auth</li>
+      <li draggable="true"><span class="handle">⠿</span> Write tests</li>
+      <li draggable="true"><span class="handle">⠿</span> Ship it</li>
+    </ul>
+  </div>
+
+  <script>
+    const list = document.getElementById('list');
+    let dragEl = null;
+
+    list.addEventListener('dragstart', e => {
+      dragEl = e.target;
+      e.target.classList.add('dragging');
+    });
+
+    list.addEventListener('dragend', e => {
+      e.target.classList.remove('dragging');
+      [...list.children].forEach(li => li.classList.remove('over'));
+    });
+
+    list.addEventListener('dragover', e => {
+      e.preventDefault();
+      const target = e.target.closest('li');
+      if (!target || target === dragEl) return;
+      [...list.children].forEach(li => li.classList.remove('over'));
+      target.classList.add('over');
+      const rect = target.getBoundingClientRect();
+      const before = e.clientY < rect.top + rect.height / 2;
+      list.insertBefore(dragEl, before ? target : target.nextSibling);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Countdown Timer — UI Playground</title>
+<style>
+  :root{--bg:#0A0C0E;--surface:#13171A;--line:#242A2E;--text:#EDEFF0;--text-dim:#8A9298;--accent:#3DDC97;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;}
+  .back{position:fixed;top:24px;left:24px;color:var(--text-dim);text-decoration:none;font-size:13px;}
+  .back:hover{color:var(--accent);}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:40px;text-align:center;width:320px;}
+  h1{font-size:18px;margin-bottom:24px;color:var(--text-dim);font-weight:500;}
+  .time{font-family:monospace;font-size:48px;letter-spacing:.02em;margin-bottom:20px;}
+  .bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:24px;}
+  .bar-fill{height:100%;background:var(--accent);width:100%;transition:width 1s linear;}
+  .inputs{display:flex;gap:8px;margin-bottom:20px;}
+  .inputs input{
+    flex:1;background:var(--bg);border:1px solid var(--line);color:var(--text);
+    text-align:center;padding:10px;border-radius:8px;font-family:monospace;font-size:14px;
+  }
+  .controls{display:flex;gap:8px;}
+  .controls button{
+    flex:1;background:var(--bg);border:1px solid var(--line);color:var(--text);
+    padding:12px;border-radius:8px;cursor:pointer;font-size:13px;
+    transition:border-color .15s ease;
+  }
+  .controls button:hover{border-color:var(--accent);}
+  .controls button.start{background:var(--accent);color:var(--bg);font-weight:600;border-color:var(--accent);}
+</style>
+</head>
+<body>
+  <a class="back" href="../../index.html">← Back</a>
+  <div class="card">
+    <h1>Countdown Timer</h1>
+    <div class="time" id="time">05:00</div>
+    <div class="bar"><div class="bar-fill" id="barFill"></div></div>
+    <div class="inputs">
+      <input type="number" id="min" value="5" min="0" max="99" aria-label="Minutes">
+      <input type="number" id="sec" value="0" min="0" max="59" aria-label="Seconds">
+    </div>
+    <div class="controls">
+      <button id="startBtn" class="start">Start</button>
+      <button id="resetBtn">Reset</button>
+    </div>
+  </div>
+
+  <script>
+    const timeEl = document.getElementById('time');
+    const barFill = document.getElementById('barFill');
+    const minInput = document.getElementById('min');
+    const secInput = document.getElementById('sec');
+    const startBtn = document.getElementById('startBtn');
+    const resetBtn = document.getElementById('resetBtn');
+
+    let totalSeconds = 300;
+    let remaining = totalSeconds;
+    let intervalId = null;
+    let running = false;
+
+    function render() {
+      const m = Math.floor(remaining / 60).toString().padStart(2, '0');
+      const s = (remaining % 60).toString().padStart(2, '0');
+      timeEl.textContent = `${m}:${s}`;
+      barFill.style.width = `${(remaining / totalSeconds) * 100}%`;
+    }
+
+    function tick() {
+      if (remaining <= 0) {
+        clearInterval(intervalId);
+        running = false;
+        startBtn.textContent = 'Start';
+        return;
+      }
+      remaining--;
+      render();
+    }
+
+    startBtn.addEventListener('click', () => {
+      if (running) {
+        clearInterval(intervalId);
+        running = false;
+        startBtn.textContent = 'Start';
+      } else {
+        if (remaining === totalSeconds || remaining === 0) {
+          totalSeconds = (parseInt(minInput.value) || 0) * 60 + (parseInt(secInput.value) || 0);
+          remaining = totalSeconds;
+        }
+        if (totalSeconds === 0) return;
+        running = true;
+        startBtn.textContent = 'Pause';
+        intervalId = setInterval(tick, 1000);
+      }
+    });
+
+    resetBtn.addEventListener('click', () => {
+      clearInterval(intervalId);
+      running = false;
+      startBtn.textContent = 'Start';
+      totalSeconds = (parseInt(minInput.value) || 0) * 60 + (parseInt(secInput.value) || 0);
+      remaining = totalSeconds;
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculator — UI Playground</title>
+<style>
+  :root{--bg:#0A0C0E;--surface:#13171A;--line:#242A2E;--text:#EDEFF0;--text-dim:#8A9298;--accent:#3DDC97;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;}
+  .back{position:fixed;top:24px;left:24px;color:var(--text-dim);text-decoration:none;font-size:13px;}
+  .back:hover{color:var(--accent);}
+  .calc{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;width:280px;}
+  .display{
+    background:var(--bg);border:1px solid var(--line);border-radius:8px;
+    padding:20px 16px;text-align:right;margin-bottom:16px;
+  }
+  .display .prev{color:var(--text-dim);font-size:13px;min-height:16px;font-family:monospace;}
+  .display .curr{font-size:32px;font-family:monospace;margin-top:4px;overflow-x:auto;}
+  .keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+  button{
+    background:var(--bg);border:1px solid var(--line);color:var(--text);
+    font-size:16px;padding:16px 0;border-radius:8px;cursor:pointer;
+    transition:border-color .15s ease, background .15s ease;
+  }
+  button:hover{border-color:var(--accent);}
+  button.op{color:var(--accent);}
+  button.equals{background:var(--accent);color:var(--bg);font-weight:600;border-color:var(--accent);}
+  button.span2{grid-column:span 2;}
+</style>
+</head>
+<body>
+  <a class="back" href="../../index.html">← Back</a>
+  <div class="calc">
+    <div class="display">
+      <div class="prev" id="prev"></div>
+      <div class="curr" id="curr">0</div>
+    </div>
+    <div class="keys">
+      <button data-action="clear" class="span2">AC</button>
+      <button data-action="del">⌫</button>
+      <button data-op="/" class="op">÷</button>
+
+      <button data-num="7">7</button>
+      <button data-num="8">8</button>
+      <button data-num="9">9</button>
+      <button data-op="*" class="op">×</button>
+
+      <button data-num="4">4</button>
+      <button data-num="5">5</button>
+      <button data-num="6">6</button>
+      <button data-op="-" class="op">−</button>
+
+      <button data-num="1">1</button>
+      <button data-num="2">2</button>
+      <button data-num="3">3</button>
+      <button data-op="+" class="op">+</button>
+
+      <button data-num="0" class="span2">0</button>
+      <button data-num=".">.</button>
+      <button data-action="equals" class="equals">=</button>
+    </div>
+  </div>
+
+  <script>
+    const prevEl = document.getElementById('prev');
+    const currEl = document.getElementById('curr');
+
+    let a = null, op = null, curr = '0', overwrite = false;
+
+    function compute(a, b, op) {
+      switch (op) {
+        case '+': return a + b;
+        case '-': return a - b;
+        case '*': return a * b;
+        case '/': return b === 0 ? NaN : a / b;
+      }
+    }
+
+    function render() {
+      currEl.textContent = curr;
+      prevEl.textContent = a !== null ? `${a} ${op || ''}` : '';
+    }
+
+    document.querySelector('.keys').addEventListener('click', e => {
+      const btn = e.target.closest('button');
+      if (!btn) return;
+
+      if (btn.dataset.num !== undefined) {
+        if (overwrite) { curr = btn.dataset.num === '.' ? '0.' : btn.dataset.num; overwrite = false; }
+        else if (btn.dataset.num === '.' && curr.includes('.')) { /* no-op */ }
+        else curr = curr === '0' && btn.dataset.num !== '.' ? btn.dataset.num : curr + btn.dataset.num;
+      }
+
+      if (btn.dataset.op) {
+        if (a !== null && op && !overwrite) {
+          a = compute(a, parseFloat(curr), op);
+          curr = String(a);
+        } else {
+          a = parseFloat(curr);
+        }
+        op = btn.dataset.op;
+        overwrite = true;
+      }
+
+      if (btn.dataset.action === 'equals') {
+        if (a !== null && op) {
+          curr = String(compute(a, parseFloat(curr), op));
+          a = null; op = null; overwrite = true;
+        }
+      }
+
+      if (btn.dataset.action === 'clear') {
+        a = null; op = null; curr = '0'; overwrite = false;
+      }
+
+      if (btn.dataset.action === 'del') {
+        curr = curr.length > 1 ? curr.slice(0, -1) : '0';
+      }
+
+      render();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UI Playground</title>
+<style>
+  :root{--bg:#0A0C0E;--surface:#13171A;--line:#242A2E;--text:#EDEFF0;--text-dim:#8A9298;--accent:#3DDC97;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,-apple-system,sans-serif;}
+  .wrap{max-width:900px;margin:0 auto;padding:80px 24px;}
+  h1{font-size:36px;font-weight:700;letter-spacing:-.02em;}
+  p.sub{color:var(--text-dim);margin-top:12px;font-size:15px;}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:48px;}
+  a.card{
+    display:block;background:var(--surface);border:1px solid var(--line);
+    border-radius:10px;padding:24px;text-decoration:none;color:var(--text);
+    transition:border-color .2s ease, transform .2s ease;
+  }
+  a.card:hover{border-color:var(--accent);transform:translateY(-2px);}
+  a.card .n{font-family:monospace;font-size:12px;color:var(--accent);}
+  a.card h3{font-size:17px;margin-top:8px;font-weight:600;}
+  a.card p{font-size:13px;color:var(--text-dim);margin-top:6px;}
+  footer{margin-top:64px;color:var(--text-dim);font-size:13px;}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>UI Playground</h1>
+    <p class="sub">Small interactive UI features, built one at a time.</p>
+    <div class="grid">
+      <a class="card" href="demos/toggle-switch/index.html">
+        <div class="n">01</div>
+        <h3>Toggle Switch</h3>
+        <p>Custom animated on/off switch</p>
+      </a>
+      <a class="card" href="demos/drag-drop-list/index.html">
+        <div class="n">02</div>
+        <h3>Drag & Drop List</h3>
+        <p>Reorderable list, native drag events</p>
+      </a>
+      <a class="card" href="demos/calculator/index.html">
+        <div class="n">03</div>
+        <h3>Calculator</h3>
+        <p>Working calculator, no eval()</p>
+      </a>
+      <a class="card" href="demos/color-palette/index.html">
+        <div class="n">04</div>
+        <h3>Color Palette Generator</h3>
+        <p>Random harmonious palettes, click to copy</p>
+      </a>
+      <a class="card" href="demos/countdown-timer/index.html">
+        <div class="n">05</div>
+        <h3>Countdown Timer</h3>
+        <p>Start, pause, reset with progress bar</p>
+      </a>
+      <a class="card" href="demos/accordion/index.html">
+        <div class="n">06</div>
+        <h3>Accordion / FAQ</h3>
+        <p>Expandable list, smooth height transition</p>
+      </a>
+      <a class="card" href="demos/star-rating/index.html">
+        <div class="n">07</div>
+        <h3>Star Rating</h3>
+        <p>Hover preview, click to lock in rating</p>
+      </a>
+      <a class="card" href="demos/copy-clipboard/index.html">
+        <div class="n">08</div>
+        <h3>Copy to Clipboard</h3>
+        <p>Clipboard API with success feedback</p>
+      </a>
+    </div>
+    <footer>Built with vanilla HTML / CSS / JS — no frameworks, no build step.</footer>
+  </div>
+</body>
+</html>

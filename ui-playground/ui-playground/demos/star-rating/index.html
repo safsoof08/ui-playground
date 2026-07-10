@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Star Rating — UI Playground</title>
+<style>
+  :root{--bg:#0A0C0E;--surface:#13171A;--line:#242A2E;--text:#EDEFF0;--text-dim:#8A9298;--accent:#3DDC97;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;}
+  .back{position:fixed;top:24px;left:24px;color:var(--text-dim);text-decoration:none;font-size:13px;}
+  .back:hover{color:var(--accent);}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:40px;text-align:center;}
+  h1{font-size:18px;margin-bottom:24px;color:var(--text-dim);font-weight:500;}
+  .stars{display:flex;gap:6px;justify-content:center;}
+  .star{
+    font-size:36px;cursor:pointer;color:var(--line);transition:color .12s ease, transform .12s ease;
+  }
+  .star:hover{transform:scale(1.1);}
+  .star.filled{color:var(--accent);}
+  .label{margin-top:16px;font-family:monospace;font-size:13px;color:var(--text-dim);}
+</style>
+</head>
+<body>
+  <a class="back" href="../../index.html">← Back</a>
+  <div class="card">
+    <h1>Rate this</h1>
+    <div class="stars" id="stars">
+      <span class="star" data-v="1">★</span>
+      <span class="star" data-v="2">★</span>
+      <span class="star" data-v="3">★</span>
+      <span class="star" data-v="4">★</span>
+      <span class="star" data-v="5">★</span>
+    </div>
+    <div class="label" id="label">Not rated yet</div>
+  </div>
+
+  <script>
+    const stars = document.querySelectorAll('.star');
+    const label = document.getElementById('label');
+    let locked = 0;
+
+    function paint(value) {
+      stars.forEach(s => s.classList.toggle('filled', parseInt(s.dataset.v) <= value));
+    }
+
+    stars.forEach(star => {
+      star.addEventListener('mouseenter', () => paint(parseInt(star.dataset.v)));
+      star.addEventListener('click', () => {
+        locked = parseInt(star.dataset.v);
+        label.textContent = `You rated ${locked} / 5`;
+      });
+    });
+
+    document.getElementById('stars').addEventListener('mouseleave', () => paint(locked));
+  </script>
+</body>
+</html>
